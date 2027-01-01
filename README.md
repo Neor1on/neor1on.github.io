@@ -5,6 +5,15 @@
 Página personal con mis proyectos: Snow Bros, Two Dots, El jardín de senderos que se bifurcan y Rated.
 Está hecha con HTML, CSS y JavaScript, sin bibliotecas ni pasos de compilación. El cubo de partículas se dibuja con WebGL2.
 
+## Proyectos
+
+| | Proyecto | Qué es | Enlaces |
+|:---:|---|---|---|
+| <img src="assets/logos/snow-bros.svg" width="48" alt=""> | **Snow Bros** | Versión del clásico arcade, en Java y Swing | [Código](https://github.com/Neor1on/SnowbrosReimagined) |
+| <img src="assets/logos/two-dots.svg" width="48" alt=""> | **Two Dots** | Juego de unir puntos, en React y Prolog | [En la web](https://neor1on.github.io/#two-dots) |
+| <img src="assets/logos/jardin.svg" width="48" alt=""> | **El jardín de senderos que se bifurcan** | Un fractal de decisiones, en TypeScript y WebGL2 | [Visitar](https://neor1on.github.io/JSB/) · [Código](https://github.com/Neor1on/JSB) |
+| <img src="assets/logos/rated.svg" width="48" alt=""> | **Rated.** | Juego web sobre cine, en JavaScript | [Jugar](https://neor1on.github.io/Rated./) · [Código](https://github.com/Neor1on/Rated.) |
+
 ## Verla en tu computadora
 
 Alcanza con abrir `index.html` en el navegador. También se puede usar un servidor local:
@@ -23,7 +32,7 @@ y entrar a `http://localhost:4320`.
 | `styles.css` | Estilos y animaciones |
 | `inicio.js` | Lo mínimo que corre antes del primer dibujo |
 | `main.js` | Cubo, apertura, carrusel, fotos de cerca y botones |
-| `assets/` | Imágenes |
+| `assets/` | Imágenes y, en `logos/`, los logotipos de los proyectos |
 | `LICENCIAS.md` | Textos completos de las licencias de terceros |
 
 ## Licencia
@@ -45,6 +54,10 @@ Los textos completos de las tres licencias de código y tipografía están en [L
 
 - **React Bits** permite usar sus componentes dentro de un sitio, pero no venderlos ni redistribuirlos por separado, tampoco adaptados. Quien copie esas partes de este repositorio tiene que respetar esa condición.
 - **TMDB:** Rated usa la API de TMDB, pero TMDB no lo avala ni lo certifica. Esta página no consulta la API: solo muestra capturas.
+
+### Logotipos de los proyectos
+
+Los de Snow Bros y Two Dots son dibujos propios, no los oficiales de esos juegos. El de Rated es el del proyecto, con un borde agregado. El de El jardín toma la espiral de un laberinto grabado en 1709 por Antoine-Joseph Dezallier d'Argenville, de dominio público.
 
 ### Marcas y obras ajenas
 
