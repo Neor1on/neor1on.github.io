@@ -36,30 +36,45 @@ Esto no alcanza al material de terceros, que conserva su propia licencia.
 
 | Material | Dónde se usa | Autoría | Licencia |
 |---|---|---|---|
-| [SpecularButton, Carousel y ReflectiveCard](https://reactbits.dev) | Botones a GitHub, carrusel y fotos de cerca (`main.js`, `styles.css`), adaptados sin React | David Haz, React Bits | MIT + Commons Clause |
-| [Halo Notification](https://www.cult-ui.com) | Animaciones del índice de proyectos (`styles.css`), adaptadas | Jordan Gilliam, Cult UI | MIT |
-| [Inter](https://github.com/rsms/inter) | Tipografía, servida por Google Fonts | The Inter Project Authors | SIL Open Font License 1.1 |
-| [Datos e imágenes de TMDB](https://www.themoviedb.org) | Capturas de Rated | TMDB | Uso no comercial, con atribución. TMDB no avala ni certifica el juego |
+| [SpecularButton, Carousel y ReflectiveCard](https://reactbits.dev) | Botones a GitHub, carrusel y fotos de cerca (`main.js`, `styles.css`), adaptados sin React | © 2026 David Haz, React Bits | [MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md) |
+| [Halo Notification](https://www.cult-ui.com) | Animaciones del índice de proyectos (`styles.css`), adaptadas | © 2023 Jordan Gilliam, Cult UI | [MIT](https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md) |
+| [Inter](https://github.com/rsms/inter) | Tipografía, servida por Google Fonts | © 2016 The Inter Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| [Datos e imágenes de TMDB](https://www.themoviedb.org) | Capturas de Rated | TMDB y las productoras | [Uso no comercial, con atribución](https://www.themoviedb.org/api-terms-of-use) |
 
-React Bits permite usar sus componentes dentro de un sitio, pero no venderlos ni redistribuirlos por separado, tampoco adaptados.
-Quien copie esas partes de este repositorio tiene que respetar esa condición.
+Los textos completos de las tres licencias de código y tipografía están en [LICENCIAS.md](LICENCIAS.md).
+
+- **React Bits** permite usar sus componentes dentro de un sitio, pero no venderlos ni redistribuirlos por separado, tampoco adaptados. Quien copie esas partes de este repositorio tiene que respetar esa condición.
+- **TMDB:** Rated usa la API de TMDB, pero TMDB no lo avala ni lo certifica. Esta página no consulta la API: solo muestra capturas.
 
 ### Marcas y obras ajenas
 
-- **Snow Bros** y sus personajes, gráficos y música pertenecen a sus dueños (Toaplan, 1990). Las capturas son de un trabajo universitario sin fines de lucro, sin relación con ellos.
-- **Two Dots** pertenece a sus dueños. La captura es de un trabajo universitario inspirado en ese juego.
-- Los **afiches de películas** que se ven en las capturas de Rated pertenecen a sus productoras.
-- *El jardín de senderos que se bifurcan* es un cuento de **Jorge Luis Borges**. El proyecto está inspirado en él y no reproduce su texto.
-- El logotipo de **GitHub** es una marca de GitHub, Inc. y solo señala enlaces a ese sitio.
-- **World Cube Association** se nombra solo para enlazar mi perfil. La página no es oficial ni está avalada por la asociación.
+Este es un sitio personal, sin ventas ni publicidad. Lo que sigue pertenece a sus dueños, se muestra solo para documentar mis proyectos y no implica relación con ellos ni su aval. Tampoco queda cubierto por ninguna licencia de este repositorio.
 
-Si algo de esto es tuyo y preferís que no esté, escribime desde la sección Contacto de la página y lo retiro.
+- **Snow Bros**, sus personajes, gráficos y música son de Toaplan (1990) y de quienes tengan hoy sus derechos. Las capturas son de un trabajo universitario.
+- **Two Dots** es de sus titulares. La captura es de un trabajo universitario inspirado en ese juego.
+- Los **afiches de películas** de las capturas de Rated son de sus productoras.
+- *El jardín de senderos que se bifurcan* es un cuento de **Jorge Luis Borges** y sigue protegido por derechos de autor. El proyecto está inspirado en él y no reproduce su texto.
+- **Rubik's Cube** es una marca registrada. El cubo de esta página es un dibujo propio hecho con partículas.
+- El logotipo de **GitHub** es una marca de GitHub, Inc. y [solo señala enlaces a ese sitio](https://github.com/logos).
+- **World Cube Association** se nombra solo para enlazar mi perfil.
 
-## Seguridad y privacidad
+Si algo de esto es tuyo y preferís que no esté, escribime desde la sección [Contacto](https://neor1on.github.io/#contacto) y lo retiro.
 
-- La página no usa cookies, formularios, estadísticas ni claves. Solo guarda en la pestaña si se estaba a mitad de página, y se borra al cerrarla.
-- Una política de seguridad de contenido (CSP) permite solo los archivos propios y la tipografía de Google Fonts, y bloquea código incrustado, formularios y conexiones a otros sitios.
-- Al cargar la tipografía, el navegador se conecta con Google Fonts, que recibe la dirección IP de la visita.
-- `.gitignore` deja afuera la configuración local y los archivos de claves.
+## Seguridad
 
-Para avisar de un problema de seguridad, usá los datos de la sección Contacto de la página.
+- **Sitio estático:** no hay servidor propio, base de datos, cuentas ni formularios. El repositorio no contiene claves.
+- **Sin dependencias:** no se instala ni se carga código de terceros desde otros servidores.
+- **Política de seguridad de contenido:** una [CSP](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CSP) en `index.html` admite solo los archivos propios y la tipografía de Google Fonts. Bloquea código incrustado, formularios y conexiones a otros sitios.
+- **Conexión cifrada:** GitHub Pages sirve la página por HTTPS.
+- **Archivos locales:** `.gitignore` deja afuera la configuración de mi computadora y los archivos de claves.
+
+**Límite conocido:** GitHub Pages no permite configurar encabezados propios, así que la página no puede impedir que otro sitio la muestre dentro de un marco. Como no tiene cuentas ni formularios, el riesgo es bajo.
+
+Para avisar de un problema de seguridad, escribime desde la sección [Contacto](https://neor1on.github.io/#contacto) en lugar de abrir un *issue* público.
+
+## Privacidad
+
+- La página no usa cookies, publicidad ni estadísticas de visitas.
+- Solo guarda en la pestaña si se estaba a mitad de página (`sessionStorage`), y se borra al cerrarla.
+- **GitHub Pages** registra la dirección IP de las visitas [por seguridad](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Se rige por la [declaración de privacidad de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
+- **Google Fonts** recibe la dirección IP al entregar la tipografía. Lo explica en sus [preguntas sobre privacidad](https://developers.google.com/fonts/faq/privacy).
