@@ -1,0 +1,13 @@
+# Configuración local
+.claude/
+.vscode/
+.idea/
+# Claves y variables de entorno
+.env*
+*.pem
+*.key
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
