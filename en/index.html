@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Solo se carga lo propio y la letra de Google Fonts; no se admite código incrustado, formularios ni conexiones a otros sitios -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tadi Gasaneo | Developer portfolio</title>
+  <meta name="description" content="Portfolio of Tadi Gasaneo, a student at Universidad Nacional del Sur, Argentina. Projects in Java, React, Prolog and WebGL2: the technologies and challenges of each one.">
+  <meta name="theme-color" content="#0c0a18">
+  <link rel="canonical" href="https://neor1on.github.io/en/">
+  <link rel="alternate" hreflang="es" href="https://neor1on.github.io/">
+  <link rel="alternate" hreflang="en" href="https://neor1on.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://neor1on.github.io/">
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_AR">
+  <meta property="og:url" content="https://neor1on.github.io/en/">
+  <meta property="og:title" content="Tadi Gasaneo | Developer portfolio">
+  <meta property="og:description" content="Games and interactive web apps: the technologies and challenges behind each project.">
+  <meta property="og:image" content="https://neor1on.github.io/assets/compartir-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Tadi Gasaneo next to a Rubik's cube made of particles, over a starry sky.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La letra no frena el primer dibujo: el punto de luz aparece enseguida -->
+  <link rel="stylesheet" id="letra" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" media="print">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../inicio.js"></script>
+</head>
+<body>
+  <svg class="simbolos" width="0" height="0" aria-hidden="true"><symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol></svg>
+  <a class="skip" href="#contenido">Skip to content</a>
+  <img class="cielo" src="../assets/cielo.svg" width="2560" height="1440" alt="" fetchpriority="high">
+  <canvas id="cubo" aria-hidden="true"></canvas>
+  <div class="origen" aria-hidden="true"><b class="onda"></b><b class="destello"></b><b class="punto"></b><svg class="anillo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><circle class="avance" cx="32" cy="32" r="30" pathLength="1"/></svg></div>
+  <p class="cargando" role="status"></p>
+
+  <header class="barra">
+    <div class="wrap">
+      <a class="logo" href="#inicio">
+        <img src="../assets/favicon.svg" alt="" width="28" height="28">
+        <span>Tadi Gasaneo</span>
+      </a>
+      <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#snow-bros">Snow Bros</a>
+        <a href="#two-dots">Two Dots</a>
+        <a href="#jardin">The Garden</a>
+        <a href="#rated">Rated</a>
+        <a href="#wca">About me</a>
+        <a href="#contacto">Contact</a>
+        <a class="externo" href="https://github.com/Neor1on"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </nav>
+      <a class="idioma" href="../" lang="es" hreflang="es" aria-label="ES: versión en español" title="Versión en español">ES</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="cara hero wrap" id="inicio">
+      <div class="columna">
+        <div class="panel">
+          <div class="retrato" role="img" aria-label="Illustrated portrait of Tadi Gasaneo: dark curls, thin moustache and black T-shirt">
+            <img src="../assets/avatar/fondo.svg" alt=""><img class="chispas" src="../assets/avatar/chispas.svg" alt=""><img class="torso" src="../assets/avatar/cuerpo.svg" alt="">
+            <div class="cabeza"><img src="../assets/avatar/cabeza.svg" alt=""><img src="../assets/avatar/ojos.svg" alt=""></div>
+          </div>
+          <h1>I’m Tadi Gasaneo.</h1>
+          <p class="lema">Student at Universidad Nacional del Sur, in Argentina.</p>
+          <p>I develop video games and interactive web applications. This page presents four projects, with the technologies I used in each one and the main challenges of building them.</p>
+          <a class="boton" href="#snow-bros">See projects</a>
+        </div>
+      </div>
+      <div class="escena"></div>
+    </section>
+
+    <section class="trabajos wrap" id="trabajos">
+      <div class="panel">
+        <div class="manchas" aria-hidden="true"><b></b><b></b><b></b></div>
+        <div class="rastro" aria-hidden="true"><b></b></div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="#snow-bros"><i class="ficha-verde"></i><span class="nombre">Snow Bros</span><span class="tecnica">Java and Swing</span></a></li>
+          <li><a href="#two-dots"><i class="ficha-roja"></i><span class="nombre">Two Dots</span><span class="tecnica">React and Prolog</span></a></li>
+          <li><a href="#jardin"><i class="ficha-azul"></i><span class="nombre">The Garden</span><span class="tecnica">TypeScript and WebGL2</span></a></li>
+          <li><a href="#rated"><i class="ficha-naranja"></i><span class="nombre">Rated</span><span class="tecnica">JavaScript</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <article class="cara invertida wrap" id="snow-bros">
+      <div class="escena"></div>
+      <div class="columna">
+        <div class="panel">
+          <h2>Snow Bros</h2>
+          <p class="ficha"><i class="ficha-verde"></i>University project, team of five, 2025</p>
+          <p>A version of the arcade classic, developed for the Programming Technology course. It includes five levels, two bosses and three game modes: classic, time attack and survival.</p>
+          <a class="boton suave" href="https://github.com/Neor1on/SnowbrosReimagined"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>View the code</a>
+        </div>
+        <div class="panel captura carrusel" role="group" aria-roledescription="carousel" aria-label="Screenshots of Snow Bros">
+          <div class="pista" tabindex="0" aria-label="Screenshots, scrollable sideways">
+            <figure><img src="../assets/snow-bros-moghera.webp" width="800" height="600" loading="lazy" alt="Level 3: Moghera, a huge purple boss, jumps between the platforms of a snowy castle."><figcaption>Level 3, with Moghera on screen</figcaption></figure>
+            <figure><img src="../assets/snow-bros-nivel-1.webp" width="800" height="600" loading="lazy" alt="Level 1: orange platforms around a central column, with green and red enemies."><figcaption>Level 1, classic mode</figcaption></figure>
+            <figure><img src="../assets/snow-bros-nivel-2.webp" width="800" height="600" loading="lazy" alt="Level 2: a blue and purple cave with symmetrical platforms."><figcaption>Level 2, the cave</figcaption></figure>
+          </div>
+          <div class="puntos"></div>
+        </div>
+        <div class="panel">
+          <h3>My role</h3>
+          <p>I programmed the first version of the character’s movement, with its gravity and jump, and added two techniques typical of the genre, <i>input buffering</i> and <i>coyote time</i>, which forgive small mistakes when jumping. I also developed much of the class that manages the levels and of the main game loop.</p>
+          <p>In addition, I worked on the time attack and survival modes, the visual effects, the sounds, the power-ups and the menus.</p>
+        </div>
+        <div class="panel">
+          <h3>Technologies</h3>
+          <dl class="datos">
+            <div><dt>Java</dt><dd>All the game logic: physics, collisions, timers and levels.</dd></div>
+            <div><dt>Swing</dt><dd>Window, menus and character drawing.</dd></div>
+            <div><dt>Design patterns</dt><dd>State for the enemies, Visitor for the collisions, Observer to connect the logic with the interface, and factories for the graphics.</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Main challenges</h3>
+          <p>The first was building a game without a graphics engine. We had to program the main loop, the gravity, the collisions and the animation timing from scratch.</p>
+          <p>The second was the design of the system. Applying patterns let us separate the logic from the interface and add enemies, obstacles and levels without rewriting what already worked.</p>
+          <p>It also taught us about project management: dividing tasks among five people, integrating changes and refactoring shared code.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="cara wrap" id="two-dots">
+      <div class="columna">
+        <div class="panel">
+          <h2>Two Dots</h2>
+          <p class="ficha"><i class="ficha-roja"></i>University project, team of three, 2026</p>
+          <p>Web game developed for the Logic for Computer Science course. The goal is to connect dots of the same color; when the line encloses other pieces, they turn into bombs.</p>
+        </div>
+        <figure class="panel captura"><img src="../assets/two-dots.webp" width="860" height="645" loading="lazy" alt="Two Dots board on level 1 with ten green dots connected by a line, over an underwater background."><figcaption>Level 1, about to close a green loop</figcaption></figure>
+        <div class="panel">
+          <h3>My role</h3>
+          <p>I was in charge of the interface. I developed the module that runs the game, which communicates with Prolog, plays back each move and controls the levels, as well as the board, the animations, the menus and the sound system.</p>
+          <p>On the Prolog side, I built the levels and implemented the automatic shuffling of the board when no moves are left.</p>
+        </div>
+        <div class="panel">
+          <h3>Technologies</h3>
+          <dl class="datos">
+            <div><dt>Prolog</dt><dd>Game rules: move validation, gravity, closed shapes and explosions.</dd></div>
+            <div><dt>React and TypeScript</dt><dd>Board, animations, sound and game state.</dd></div>
+            <div><dt>Pengines</dt><dd>Communication between the web application and the Prolog server.</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Main challenges</h3>
+          <p>The first was working with the logic paradigm. Prolog describes relations instead of steps, which calls for a different way of thinking about problems such as how the pieces fall or which ones have been enclosed.</p>
+          <p>The second was coordinating that logic with the interface. Prolog solves the whole move at once, so it returns a sequence of board states that React plays back in order, as an animation.</p>
+        </div>
+      </div>
+      <div class="escena"></div>
+    </article>
+
+    <article class="cara invertida wrap" id="jardin">
+      <div class="escena"></div>
+      <div class="columna">
+        <div class="panel">
+          <h2 class="largo">The Garden of Forking Paths</h2>
+          <p class="ficha"><i class="ficha-azul"></i>Personal project, 2026</p>
+          <p>Interactive visualization inspired by the short story by Jorge Luis Borges: a fractal of decisions that can be explored without ever reaching an end. Enter a name and the garden gives it a path of its own.</p>
+          <div class="acciones">
+            <a class="boton" href="https://neor1on.github.io/JSB/">Visit the site</a>
+            <a class="boton suave" href="https://github.com/Neor1on/JSB"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>View the code</a>
+          </div>
+        </div>
+        <figure class="panel captura"><img src="../assets/jardin.webp" width="1190" height="840" loading="lazy" alt="A point opens into a fan of glowing paths, and each path ends in another, smaller fan."><figcaption>The present, in its night version. The original is ink on paper.</figcaption></figure>
+        <div class="panel">
+          <h3>My role</h3>
+          <p>The idea, the initial sketch and the design are mine. I defined how to represent the story, the experience of whoever explores it and the technical priorities, and I evaluated the alternatives at each stage, from the way the curves are drawn to the night mode.</p>
+          <p>I also documented the project’s decisions and published it as open source on GitHub Pages.</p>
+        </div>
+        <div class="panel">
+          <h3>Technologies</h3>
+          <dl class="datos">
+            <div><dt>TypeScript and React</dt><dd>Interface, controls, and versions in Spanish and English.</dd></div>
+            <div><dt>WebGL2</dt><dd>Drawing of the curves on the graphics card.</dd></div>
+            <div><dt>Web Workers</dt><dd>Drawing runs on a separate thread, so it does not block the interface.</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Main challenges</h3>
+          <p>The first was representing something infinite with limited memory. Each decision is calculated from a numeric seed when it comes on screen and, on returning to it, is rebuilt exactly the same.</p>
+          <p>The second was performance, since it had to run smoothly on a computer without a dedicated graphics card. To achieve this, the drawing moved from Canvas 2D to WebGL2, reuses geometry between frames and adapts the quality to each device.</p>
+          <p>To solve problems of this kind I had the assistance of artificial intelligence tools.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="cara wrap" id="rated">
+      <div class="columna">
+        <div class="panel">
+          <h2>Rated.</h2>
+          <p class="ficha"><i class="ficha-naranja"></i>Personal project, 2025 and 2026</p>
+          <p>Web game about movies: two of them appear and you have to pick the higher rated one before time runs out.</p>
+          <p>Classic mode gives you three lives. As you advance, the ratings get closer and the timer gets shorter; from five correct answers in a row, points are doubled. The daily challenge offers ten pairs, the same for everyone.</p>
+          <div class="acciones">
+            <a class="boton" href="https://neor1on.github.io/Rated./">Play</a>
+            <a class="boton suave" href="https://github.com/Neor1on/Rated."><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>View the code</a>
+          </div>
+        </div>
+        <div class="panel captura carrusel" role="group" aria-roledescription="carousel" aria-label="Screenshots of Rated">
+          <div class="pista" tabindex="0" aria-label="Screenshots, scrollable sideways">
+            <figure><img src="../assets/rated.webp" width="1000" height="750" loading="lazy" alt="Two movies side by side, Thor: Ragnarok with 7.6 and Jumper with 6.2, the correct answer message and a streak of six with double points."><figcaption>A finished round, with six correct in a row</figcaption></figure>
+            <figure><img src="../assets/rated-inicio.webp" width="1000" height="750" loading="lazy" alt="Start screen: the Rated title and the play buttons, over a tilted wall of darkened posters."><figcaption>Start screen, with the moving posters</figcaption></figure>
+            <figure><img src="../assets/rated-reto.webp" width="1000" height="750" loading="lazy" alt="Daily challenge result: 9 correct out of 10, with points, best streak and accuracy."><figcaption>Result of a daily challenge</figcaption></figure>
+          </div>
+          <div class="puntos"></div>
+        </div>
+        <div class="panel">
+          <h3>Technologies</h3>
+          <dl class="datos">
+            <div><dt>JavaScript</dt><dd>Rounds, difficulty, scoring and sounds, with no libraries or frameworks.</dd></div>
+            <div><dt>TMDB API</dt><dd>Titles, ratings and posters of around 800 movies, the most voted ones.</dd></div>
+            <div><dt>GitHub Actions</dt><dd>Automatic publishing of the game and a daily update of the movies.</dd></div>
+            <div><dt>HTML and CSS</dt><dd>Responsive design, from phones to wide monitors, and animations.</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Main challenges</h3>
+          <p>The first was publishing the game without exposing the API key, since on a site without its own server anyone could read it. The key stays in GitHub: an automated process uses it once a day to build the list of movies, and the game only reads that list.</p>
+          <p>The second was giving everyone the same daily challenge without a server to hand it out. The pairs are calculated from the date, so each browser reaches the same result on its own.</p>
+          <p>The third was keeping the wait for images from breaking the pace. Rounds advance on their own: the posters of the next one download while the previous result is shown, and the timer does not start until the round is on screen.</p>
+        </div>
+      </div>
+      <div class="escena"></div>
+    </article>
+
+    <section class="cara invertida wrap" id="wca">
+      <div class="escena"></div>
+      <div class="columna">
+        <div class="panel">
+          <h2 class="medio-titulo">About me</h2>
+          <p>I like to understand how things work and to keep learning. These are the skills I have developed the most so far.</p>
+          <dl class="datos">
+            <div><dt>Object-oriented design</dt><dd>Java, design patterns and refactoring, applied in Snow Bros.</dd></div>
+            <div><dt>Web interfaces</dt><dd>React and TypeScript, with attention to animation and performance.</dd></div>
+            <div><dt>Teamwork</dt><dd>Projects of three and five people with Git, from dividing the tasks to integrating the changes.</dd></div>
+            <div><dt>Learning</dt><dd>I picked up object-oriented, logic and graphics programming as each project required it.</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Away from code</h3>
+          <p>I really enjoy films and reading, especially the novels of Haruki Murakami.</p>
+          <p>I also solve Rubik’s cubes and have taken part in official competitions since 2017. That hobby inspired the cube on this page.</p>
+          <a class="enlace" href="https://www.worldcubeassociation.org/persons/2017GASA01">World Cube Association profile</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cara wrap" id="contacto">
+      <div class="columna">
+        <div class="panel">
+          <h2 class="largo">Contact</h2>
+          <p>I would be glad to talk about these projects or about new proposals.</p>
+          <ul class="contactos">
+            <li>
+              <a href="mailto:tadigasaneo@gmail.com">
+                <span class="pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></span>
+                <span class="medio">Email</span><span class="dato">tadigasaneo<wbr>@gmail.com</span>
+              </a>
+              <button class="copiar" type="button" data-copiar="tadigasaneo@gmail.com" aria-label="Copy the email" title="Copy the email" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hojas" d="M9 9h10v11H9zM15 9V4H5v11h4"/><path class="tilde" d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            </li>
+            <li>
+              <a href="https://github.com/Neor1on">
+                <span class="pieza"><svg class="lleno" viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg></span>
+                <span class="medio">GitHub</span><span class="dato">Neor1on</span><svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.worldcubeassociation.org/persons/2017GASA01">
+                <span class="pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9M8 5.250l8 4.5v9M16 5.250l-8 4.5v9"/></svg></span>
+                <span class="medio">World Cube Association</span><span class="dato">2017GASA01</span><svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+          </ul>
+          <p class="aviso" role="status"></p>
+          <a class="enlace" href="#inicio">Back to top</a>
+        </div>
+      </div>
+      <div class="escena"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Snow Bros and Two Dots are academic projects. The original games, the movies shown in Rated and their posters belong to their owners.</p>
+      <p>Rated data and images: <a href="https://www.themoviedb.org">TMDB</a>, which does not endorse or certify the game. Effects adapted from <a href="https://reactbits.dev">React Bits</a> and <a href="https://www.cult-ui.com">Cult UI</a>.</p>
+    </div>
+  </footer>
+  <script src="../main.js"></script>
+</body>
+</html>

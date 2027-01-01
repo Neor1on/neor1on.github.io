@@ -1,6 +1,6 @@
 # Portfolio de Tadi Gasaneo
 
-**https://neor1on.github.io**
+**https://neor1on.github.io** · [English version](https://neor1on.github.io/en/)
 
 Página personal con mis proyectos: Snow Bros, Two Dots, El jardín de senderos que se bifurcan y Rated.
 Está hecha con HTML, CSS y JavaScript, sin bibliotecas ni pasos de compilación. El cubo de partículas se dibuja con WebGL2.
@@ -28,7 +28,8 @@ y entrar a `http://localhost:4320`.
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | Textos y estructura |
+| `index.html` | Textos y estructura, en español |
+| `en/index.html` | La misma página en inglés. Un cambio de textos o estructura va en las dos |
 | `styles.css` | Estilos y animaciones |
 | `inicio.js` | Lo mínimo que corre antes del primer dibujo |
 | `main.js` | Cubo, apertura, carrusel, fotos de cerca y botones |

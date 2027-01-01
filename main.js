@@ -9,6 +9,18 @@ const bang = { vivo: raiz.classList.contains('bang'), prendido: false, t: -MECHA
 let nacer;
 const nacido = new Promise(r => { nacer = r; });
 clearTimeout(window.sinBang);
+// Textos que escribe el código, según el idioma de la página. El resto está en index.html y en/index.html.
+const T = document.documentElement.lang === 'en' ? {
+  cargando: 'Loading', menu: 'Menu', cerrar: 'Close', anterior: 'Previous photo', siguiente: 'Next photo',
+  captura: (i, total, pie) => `Screenshot ${i} of ${total}: ${pie}`, cerca: pie => `Look closer: ${pie}`, fotos: nombre => `${nombre}: photos up close`,
+  copiado: 'Email copied', sinCopiar: 'The email could not be copied',
+} : {
+  cargando: 'Cargando', menu: 'Menú', cerrar: 'Cerrar', anterior: 'Foto anterior', siguiente: 'Foto siguiente',
+  captura: (i, total, pie) => `Captura ${i} de ${total}: ${pie}`, cerca: pie => `Ver de cerca: ${pie}`, fotos: nombre => `${nombre}: fotos de cerca`,
+  copiado: 'Correo copiado', sinCopiar: 'No se pudo copiar el correo',
+};
+const CUBO = new URL('assets/cubo.webp', document.currentScript.src).href; // la misma imagen desde las dos páginas
+
 addEventListener('pagehide', () => { sessionStorage.abajo = scrollY > innerHeight / 2 ? 1 : ''; });
 if (!bang.vivo) nacer();
 
@@ -39,7 +51,7 @@ const cargado = !bang.vivo ? Promise.resolve() : (() => {
     hoja.then(() => Promise.all([300, 400].map(p => document.fonts.load(p + ' 18px Inter')))),
   ];
   let listas = 0;
-  const reloj = setTimeout(() => { aviso.textContent = 'Cargando'; }, 2500);
+  const reloj = setTimeout(() => { aviso.textContent = T.cargando; }, 2500);
   const todas = Promise.all(cosas.map(c => c.catch(() => {}).then(() => { avance.style.strokeDashoffset = 1 - ++listas / cosas.length; })));
   return Promise.race([todas, new Promise(r => setTimeout(r, 8000))]).then(() => { clearTimeout(reloj); aviso.textContent = ''; });
 })();
@@ -111,7 +123,7 @@ if (!quieto.matches) {
   const abrir = si => {
     barra.classList.toggle('abierta', si);
     boton.setAttribute('aria-expanded', si);
-    boton.textContent = si ? 'Cerrar' : 'Menú';
+    boton.textContent = si ? T.cerrar : T.menu;
   };
   boton.onclick = () => abrir(!barra.classList.contains('abierta'));
   barra.querySelector('.menu').addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
@@ -124,6 +136,14 @@ if (!quieto.matches) {
   apoyar();
 
   // Marca la sección que cruza el medio de la pantalla.
+  // El cambio de idioma lleva a la misma sección; con un ancla en la dirección, la apertura no se repite.
+  const idioma = barra.querySelector('.idioma'), otra = idioma.href + (location.protocol === 'file:' ? 'index.html' : '');
+  const apuntar = () => {
+    const cara = [...document.querySelectorAll('main > [id]')].findLast(c => c.getBoundingClientRect().top < innerHeight / 2);
+    idioma.href = `${otra}#${cara?.id || 'inicio'}`;
+  };
+  for (const gesto of ['pointerdown', 'focus', 'click']) idioma.addEventListener(gesto, apuntar);
+
   const enlaces = [...barra.querySelectorAll('.menu a[href^="#"]')];
   const ojo = new IntersectionObserver(entradas => {
     for (const { target, isIntersecting } of entradas) {
@@ -277,7 +297,7 @@ for (const carrusel of document.querySelectorAll('.carrusel')) {
   const puntos = figuras.map((figura, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', `Captura ${i + 1} de ${figuras.length}: ${figura.querySelector('figcaption').textContent}`);
+    b.setAttribute('aria-label', T.captura(i + 1, figuras.length, figura.querySelector('figcaption').textContent));
     b.onclick = () => carrusel.carrete.ir(i);
     carrusel.querySelector('.puntos').append(b);
     return b;
@@ -307,7 +327,7 @@ for (const carrusel of document.querySelectorAll('.carrusel')) {
     let vista = crear('div', 'vista');
     const dialogo = crear('dialog', 'visor'), luz = crear('span', 'luz'), brillo = crear('span', 'brillo');
     const ficha = document.createElement('i'), nombre = crear('p', 'visor-nombre'), titulo = crear('p', 'visor-titulo'), detalle = crear('p', 'visor-detalle'), cuenta = crear('span', 'cuenta');
-    const cerrar = boton('tecla', 'Cerrar', 'M6 6l12 12M18 6 6 18'), previa = boton('tecla', 'Foto anterior', 'm14.500 6-6 6 6 6'), otra = boton('tecla', 'Foto siguiente', 'm9.500 6 6 6-6 6');
+    const cerrar = boton('tecla', T.cerrar, 'M6 6l12 12M18 6 6 18'), previa = boton('tecla', T.anterior, 'm14.500 6-6 6 6 6'), otra = boton('tecla', T.siguiente, 'm9.500 6 6 6-6 6');
     const pasos = crear('div', 'pasos', [previa, cuenta, otra]);
     const chapa = crear('div', 'panel chapa', [luz, brillo, crear('div', 'visor-alto', [ficha, nombre, cerrar]), vista, crear('div', 'visor-bajo', [crear('div', '', [titulo, detalle]), pasos])]);
     const tarjeta = crear('div', 'tarjeta', [chapa]);
@@ -385,7 +405,7 @@ for (const carrusel of document.querySelectorAll('.carrusel')) {
       ficha.className = linea.querySelector('i').className;
       detalle.textContent = linea.textContent;
       nombre.textContent = cara.querySelector('h2').textContent;
-      dialogo.setAttribute('aria-label', `${nombre.textContent}: fotos de cerca`);
+      dialogo.setAttribute('aria-label', T.fotos(nombre.textContent));
       dialogo.style.setProperty('--tono', getComputedStyle(cara).getPropertyValue('--tono'));
       dialogo.style.setProperty('--razon', fotos[0].getAttribute('width') / fotos[0].getAttribute('height'));
       pasos.hidden = fotos.length < 2;
@@ -415,7 +435,7 @@ for (const carrusel of document.querySelectorAll('.carrusel')) {
   for (const captura of document.querySelectorAll('.captura')) {
     const fotos = [...captura.querySelectorAll('img')];
     fotos.forEach((foto, i) => {
-      const marco = crear('div', 'foto'), ver = boton('ver', `Ver de cerca: ${foto.closest('figure').querySelector('figcaption').textContent}`, 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7');
+      const marco = crear('div', 'foto'), ver = boton('ver', T.cerca(foto.closest('figure').querySelector('figcaption').textContent), 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7');
       foto.replaceWith(marco);
       marco.append(foto, ver);
       ver.onclick = () => { visor ||= armar(); visor({ fotos, cara: captura.closest('.cara'), carrusel: captura.carrete && captura }, i); };
@@ -447,7 +467,7 @@ for (const boton of document.querySelectorAll('.copiar')) {
     let bien = true;
     try { await navigator.clipboard.writeText(boton.dataset.copiar); } catch { bien = false; }
     boton.classList.toggle('hecho', bien);
-    aviso.textContent = bien ? 'Correo copiado' : 'No se pudo copiar el correo';
+    aviso.textContent = bien ? T.copiado : T.sinCopiar;
     clearTimeout(reloj);
     reloj = setTimeout(() => { boton.classList.remove('hecho'); aviso.textContent = ''; }, 2000);
   };
@@ -808,7 +828,7 @@ void main() {
   const lienzo = document.getElementById('cubo');
   const escenas = [...document.querySelectorAll('.escena')];
   const respaldo = () => {
-    escenas.forEach(e => { e.classList.add('fija'); e.innerHTML = '<img src="assets/cubo.webp" alt="" width="900" height="900">'; });
+    escenas.forEach(e => { e.classList.add('fija'); e.innerHTML = `<img src="${CUBO}" alt="" width="900" height="900">`; });
     cargado.then(explotar);
   };
   const gl = lienzo.getContext('webgl2', { alpha: true, antialias: false });
@@ -877,7 +897,7 @@ void main() {
     dpr = Math.min(devicePixelRatio || 1, [angosto.matches ? 2 : 1.5, 1.25, 1, .85][nivel]);
     ancho = raiz.clientWidth;
     topes = secciones.map(s => s.getBoundingClientRect().top + scrollY);
-    lugares = escenas.map(e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, radio: radioDe(r) }; });
+    lugares = escenas.map(e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, radio: radioDe(r) }; });
     talla = Math.ceil(Math.max(...lugares.map(l => l.radio)) * 2.7);
     const w = bang.vivo ? ancho : talla, h = bang.vivo ? alto : talla, pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     lado = Math.max(w, h);
@@ -938,22 +958,39 @@ void main() {
     const gx = ax + (bx - ax) * e + vivo * (Math.cos(s * .4) * .04 + puntero.y * .1) + remolino * 1.2;
     const vista = por(rotacion(0, gx), rotacion(1, gy));
 
-    // En pantallas angostas el cubo viaja con su sección; en anchas cruza de un lado al otro.
     // La altura la marca la página, sin inercia, para que el cubo no se despegue de su lugar.
-    const ra = escenas[h].getBoundingClientRect(), rb = escenas[h + 1].getBoundingClientRect(), eq = suave(q);
-    const m = angosto.matches ? (q > 0 ? 1 : 0) : eq;
-    const [la, lb, l] = angosto.matches ? [lugares[h], lugares[h + 1], m] : [lugares[i], lugares[i + 1], e];
-    const x = la.x + (lb.x - la.x) * l;
-    let y = ra.top + ra.height / 2 + (rb.top + rb.height / 2 - ra.top - ra.height / 2) * m;
-    // Entre la intro y el primer trabajo está el índice: el cubo espera en el centro en vez de irse con la intro.
-    if (h === 0 && !angosto.matches) {
-      const reposo = Math.min(alto / 2, ra.top + arriba + ra.height / 2);
-      y = Math.max(ra.top + ra.height / 2, reposo + (alto / 2 - reposo) * eq);
+    let la, lb, l, y, suelto = true; // suelto: se ubica en la pantalla; si no, queda apoyado en la página y baja y sube con ella
+    if (angosto.matches) {
+      // En pantallas angostas cada sección tiene su lugar para el cubo, arriba del texto.
+      const foco = arriba + alto / 2;
+      let n = 0;
+      while (n < lugares.length - 2 && foco >= lugares[n + 1].y) n++;
+      [la, lb] = [lugares[n], lugares[n + 1]];
+      // Si los dos lugares entran a la vez en la pantalla, el cubo espera en el centro hasta que llega el segundo.
+      // Si están lejos, cambia de lugar a mitad de camino, cuando no se ve ninguno de los dos.
+      const tramo = lb.y - la.y, avance = (foco - la.y) / tramo, cerca = tramo < alto + talla && !quieto.matches;
+      const parte = cerca ? limitar(avance) : avance > .5 ? 1 : 0;
+      suelto = bang.vivo || (parte > 0 && parte < 1);
+      l = suave(parte);
+      y = la.y + tramo * parte - arriba;
+    } else {
+      // En las anchas cruza de un lado al otro.
+      const ra = escenas[h].getBoundingClientRect(), rb = escenas[h + 1].getBoundingClientRect(), eq = suave(q);
+      const ya = ra.top + ra.height / 2, yb = rb.top + rb.height / 2;
+      [la, lb, l] = [lugares[i], lugares[i + 1], e];
+      y = ya + (yb - ya) * eq;
+      // Entre la intro y el primer trabajo está el índice: el cubo espera en el centro en vez de irse con la intro.
+      if (h === 0) {
+        const reposo = Math.min(alto / 2, ya + arriba), llegada = Math.min(alto / 2, yb);
+        y = Math.max(ya, reposo + (llegada - reposo) * eq);
+      }
     }
+    const x = la.x + (lb.x - la.x) * l;
     if (!bang.vivo && (y + talla / 2 < 0 || y - talla / 2 > alto)) { lienzo.style.visibility = 'hidden'; return; }
     lienzo.style.visibility = '';
     const radio = (la.radio + (lb.radio - la.radio) * l) / lado * 2;
-    lienzo.style.transform = bang.vivo ? 'none' : `translate3d(${x - lado / 2}px, ${y - lado / 2}px, 0)`;
+    lienzo.style.position = suelto ? '' : 'absolute';
+    lienzo.style.transform = bang.vivo ? 'none' : `translate3d(${x - lado / 2}px, ${y - lado / 2 + (suelto ? 0 : arriba)}px, 0)`;
     const centro = bang.vivo ? [(x * 2 - ancho) / lado, (alto - y * 2) / lado] : [0, 0];
 
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
